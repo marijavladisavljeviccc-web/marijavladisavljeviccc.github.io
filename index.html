@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marija Vladisavljević — Bioinformatics Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#EAE6E1',
+        'light-on-background': '#18221E',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#18221E',
+        'light-surface-elevated': '#E0DBD5',
+        'light-on-surface-elevated': '#18221E',
+        'light-text-primary': '#18221E',
+        'light-text-secondary': '#475750',
+        'light-primary': '#4E433D',
+        'light-primary-hover': '#3A312C',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#D95D39',
+        'light-on-secondary': '#1C1C1C',
+        'light-secondary-soft': '#FBECE7',
+        'light-on-secondary-soft': '#18221E',
+        'light-border': '#CEC8C0',
+        'light-focus-ring': '#4E433D',
+        'dark-background': '#101715',
+        'dark-on-background': '#F3F5F4',
+        'dark-surface': '#18221F',
+        'dark-on-surface': '#F3F5F4',
+        'dark-surface-elevated': '#212F2B',
+        'dark-on-surface-elevated': '#F3F5F4',
+        'dark-text-primary': '#F3F5F4',
+        'dark-text-secondary': '#A8B8B1',
+        'dark-primary': '#4ADBC3',
+        'dark-primary-hover': '#73E6D3',
+        'dark-on-primary': '#091F1B',
+        'dark-secondary': '#FF8562',
+        'dark-on-secondary': '#091F1B',
+        'dark-secondary-soft': '#331F19',
+        'dark-on-secondary-soft': '#F3F5F4',
+        'dark-border': '#2B3B36',
+        'dark-focus-ring': '#4ADBC3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '40px',
+        'xxl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('marija-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text-primary dark:text-dark-text-primary font-body antialiased selection:bg-light-secondary-soft selection:text-light-on-secondary-soft">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-light-background/85 dark:bg-dark-background/85 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1120px] mx-auto px-lg min-h-[72px] flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <a href="index.html" class="font-display font-bold text-headline-sm text-light-text-primary dark:text-dark-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring dark:focus-visible:ring-dark-focus-ring rounded-sm">
+            Marija V.
+          </a>
+          <div class="hidden sm:inline-flex items-center gap-sm px-md py-xs rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-border dark:border-dark-border">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Open to Erasmus and Student Roles" class="inline-block w-[8px] h-[8px] rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-text-secondary dark:text-dark-text-secondary">Open to Erasmus &amp; Student Roles</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-sm md:gap-lg">
+          <div class="hidden md:flex items-center gap-lg">
+            <a href="index.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary underline underline-offset-4 decoration-2 py-sm">Home</a>
+            <a href="projects.html" class="font-label text-label-lg text-light-text-secondary dark:text-dark-text-secondary hover:text-light-text-primary dark:hover:text-dark-text-primary py-sm transition-colors duration-state-change">Projects</a>
+            <a href="about.html" class="font-label text-label-lg text-light-text-secondary dark:text-dark-text-secondary hover:text-light-text-primary dark:hover:text-dark-text-primary py-sm transition-colors duration-state-change">About</a>
+            <a href="cv.pdf" download class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-text-primary dark:text-dark-text-primary hover:border-light-primary dark:hover:border-dark-primary font-label text-body-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>CV</span>
+            </a>
+          </div>
+
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface dark:bg-dark-surface text-light-text-primary dark:text-dark-text-primary border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring dark:focus-visible:ring-dark-focus-ring">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface dark:bg-dark-surface text-light-text-primary dark:text-dark-text-primary border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Slide-down Menu -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface px-lg py-md">
+        <div class="flex flex-col gap-sm">
+          <a href="index.html" aria-current="page" class="min-h-[44px] flex items-center font-label text-label-lg text-light-primary dark:text-dark-primary underline underline-offset-4 decoration-2">Home</a>
+          <a href="projects.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-text-primary dark:text-dark-text-primary">Projects</a>
+          <a href="about.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-text-primary dark:text-dark-text-primary">About</a>
+          <a href="cv.pdf" download class="min-h-[44px] inline-flex items-center gap-sm font-label text-label-lg text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+            <span>Download CV (cv.pdf)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section with subtle DNA / topographic SVG motif -->
+      <section class="relative overflow-hidden py-xl md:py-section">
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.06] text-light-primary dark:text-dark-primary" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="none">
+          <path d="M-40 120 C 200 40, 380 240, 620 140 C 860 40, 1020 220, 1240 110" stroke="currentColor" stroke-width="2"></path>
+          <path d="M-40 220 C 220 300, 400 90, 620 200 C 840 310, 1000 110, 1240 220" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"></path>
+          <path d="M-40 420 C 260 340, 440 500, 700 400 C 960 300, 1080 460, 1240 380" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+
+        <div class="relative max-w-[1120px] mx-auto px-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-xl">
+          <!-- 60% Intro Copy & CTAs -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-lg">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md px-md py-xs rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary">
+              1st Year @ UP FAMNIT • Koper, Slovenia
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-hero" class="font-display text-display-hero-mobile md:text-display-hero text-light-text-primary dark:text-dark-text-primary text-balance">
+              Hi, I&#39;m Marija — weaving code into living stories.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-text-secondary dark:text-dark-text-secondary max-w-[65ch] text-pretty">
+              I&#39;m a first-year Bioinformatics student who turns messy genomic sequences into clean Python tools—and turns quiet lab tables into energized, collaborative teams. Currently preparing for Erasmus+ exchange and hands-on student roles.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-xs">
+              <a href="cv.pdf" download data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring dark:focus-visible:ring-dark-focus-ring focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Download CV</span>
+              </a>
+
+              <a href="projects.html" data-component-id="button-primary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full bg-light-surface dark:bg-dark-surface text-light-text-primary dark:text-dark-text-primary border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring dark:focus-visible:ring-dark-focus-ring">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Projects</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 40% Organic Arch Portrait + Floating Badges -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[380px]">
+              <div class="rounded-lg overflow-hidden border border-light-border dark:border-dark-border bg-light-surface-elevated dark:bg-dark-surface-elevated shadow-[0_4px_20px_-2px_rgba(24,34,30,0.05)] dark:shadow-none">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKYSyoxa9jFzz8sI0kS-J8FPcbamwJKQuwsL5ye5UxOSsEKLzUcbk7gIQH4_Ps-RrAliJPKp6iFOifBGoiztTcdr6dNhma7SywivWYsycUF0tQoZn2MC22wtmZAYwWYp6vA6eluCFXg7ifndw5sNbgsmlyryVTAPLTwDGumN1LoRQuBCzCbzAbGGQ7ESxBYYIcn9Qgx3jwNXL3ONU_7WVba-ePwO24zp0SMKGx6J0TAPiH9YaVcGqC" alt="Marija Vladisavljević smiling in warm Mediterranean sunlight" class="w-full aspect-[3/4] object-cover">
+              </div>
+
+              <div class="mt-md sm:mt-0 sm:absolute sm:-bottom-md sm:-left-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-full px-md py-sm shadow-[0_4px_20px_-2px_rgba(24,34,30,0.05)] dark:shadow-none flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">biotech</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-text-primary dark:text-dark-text-primary">Bioinformatics @ FAMNIT</span>
+              </div>
+
+              <div class="mt-sm sm:mt-0 sm:absolute sm:top-xl sm:-right-md bg-light-secondary-soft dark:bg-dark-secondary-soft border border-light-secondary dark:border-dark-secondary rounded-full px-md py-sm flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-on-secondary-soft dark:text-dark-secondary" aria-hidden="true">groups</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-secondary-soft dark:text-dark-on-secondary-soft">People-first problem solver</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Highlights Band -->
+      <section class="py-xl border-y border-light-border dark:border-dark-border bg-light-surface-elevated/60 dark:bg-dark-surface-elevated/40">
+        <div class="max-w-[1120px] mx-auto px-lg grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(24,34,30,0.05)] dark:shadow-none flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">01 • Academic Base</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">UP FAMNIT Foundations</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+              Building a sharp foundation in Python, discrete math, and molecular biology on the Slovenian coast.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(24,34,30,0.05)] dark:shadow-none flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">02 • Mobility</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">Erasmus+ Ready</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+              Eager to join European research labs and exchange semesters where curiosity and teamwork thrive.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(24,34,30,0.05)] dark:shadow-none flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">03 • Superpower</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">Bridge Data &amp; People</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+              Extroverted communicator who translates complex datasets into clear visual stories for any teammate.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Featured Work Preview -->
+      <section class="py-xxl">
+        <div class="max-w-[1120px] mx-auto px-lg flex flex-col gap-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Selected Work</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-text-primary dark:text-dark-text-primary">Featured Projects</h2>
+            </div>
+            <a href="projects.html" class="inline-flex items-center gap-xs min-h-[44px] font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline underline-offset-4">
+              <span>View all 4 projects</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(24,34,30,0.05)] dark:shadow-none transition-transform duration-card-lift ease-card-lift hover:-translate-y-[3px] flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">UP FAMNIT • Python</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">FASTA Promoter Motif Explorer</h3>
+                  </div>
+                  <a href="projects.html" aria-label="Open project details" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-text-primary dark:text-dark-text-primary hover:text-light-primary dark:hover:text-dark-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_outward</span>
+                  </a>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                  Parsed 1,200+ plant promoter sequences to flag conserved TATA-box motifs in seconds instead of manual spreadsheets.
+                </p>
+                <div class="bg-light-secondary-soft dark:bg-dark-secondary-soft border-l-4 border-light-secondary dark:border-dark-secondary rounded-md p-md flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-secondary-soft dark:text-dark-secondary">What my teammate says:</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-soft dark:text-dark-on-secondary-soft">
+                    &#34;Marija turned our messiest lab dataset into a shared notebook everyone could actually understand before the deadline.&#34; — Luka K., Lab Partner
+                  </p>
+                </div>
+              </div>
+              <footer class="flex flex-wrap gap-sm pt-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-md py-xs rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary">Python</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-md py-xs rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary">FASTA</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-md py-xs rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary">Team Lead</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(24,34,30,0.05)] dark:shadow-none transition-transform duration-card-lift ease-card-lift hover:-translate-y-[3px] flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Algorithms I • Python</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">Pairwise Sequence Aligner</h3>
+                  </div>
+                  <a href="projects.html" aria-label="Open project details" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-text-primary dark:text-dark-text-primary hover:text-light-primary dark:hover:text-dark-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_outward</span>
+                  </a>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                  Implemented Needleman-Wunsch scoring with step-by-step traceback tables so first-year peers could debug alignments visually.
+                </p>
+                <div class="bg-light-secondary-soft dark:bg-dark-secondary-soft border-l-4 border-light-secondary dark:border-dark-secondary rounded-md p-md flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-secondary-soft dark:text-dark-secondary">What my teammate says:</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-soft dark:text-dark-on-secondary-soft">
+                    &#34;She kept our energy high through a tough algorithms week and explained dynamic programming better than the textbook.&#34; — Ana M., Study Group
+                  </p>
+                </div>
+              </div>
+              <footer class="flex flex-wrap gap-sm pt-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-md py-xs rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary">Sequence Alignment</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-md py-xs rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary">Python</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface py-xl">
+      <div class="max-w-[1120px] mx-auto px-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-display font-bold text-headline-sm text-light-text-primary dark:text-dark-text-primary">Marija Vladisavljević</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary">1st-Year Bioinformatics @ UP FAMNIT • Koper, Slovenia</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-md">
+          <a href="projects.html" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary hover:text-light-primary dark:hover:text-dark-primary">Projects</a>
+          <a href="about.html" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary hover:text-light-primary dark:hover:text-dark-primary">About</a>
+          <a href="cv.pdf" download class="font-label text-body-sm text-light-primary dark:text-dark-primary hover:underline">Download CV</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function() {
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      function syncIcon() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      syncIcon();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function() {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('marija-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function() {
+          var open = !mobileMenu.hasAttribute('hidden');
+          if (open) {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          } else {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
